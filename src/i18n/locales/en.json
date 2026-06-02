@@ -1,0 +1,54 @@
+{
+  "common": {
+    "ok": "OK",
+    "cancel": "Cancel",
+    "close": "Close",
+    "back": "Back",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "search": "Search",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "failed": "Failed"
+  },
+  "auth": {
+    "login": "Login",
+    "logout": "Logout",
+    "loginTitle": "Login to EndZone",
+    "loginTip": "Login with WeChat"
+  },
+  "home": {
+    "title": "Home",
+    "welcome": "Welcome to EndZone"
+  },
+  "board": {
+    "title": "Tactical Board",
+    "toolbar": {
+      "draw": "Draw",
+      "undo": "Undo",
+      "redo": "Redo",
+      "clear": "Clear"
+    },
+    "empty": "No tactical board"
+  },
+  "team": {
+    "title": "Team",
+    "members": "Members",
+    "addMember": "Add Member",
+    "empty": "No team"
+  },
+  "league": {
+    "title": "League",
+    "empty": "No league"
+  },
+  "settings": {
+    "title": "Settings",
+    "profile": "Profile",
+    "language": "Language",
+    "theme": "Theme",
+    "about": "About"
+  }
+}

@@ -1,0 +1,35 @@
+diff --git a/cloudfunctions/endzoneFunctions/controllers/tactic.js b/cloudfunctions/endzoneFunctions/controllers/tactic.js
+index df2054e..f5149c8 100644
+--- a/cloudfunctions/endzoneFunctions/controllers/tactic.js
++++ b/cloudfunctions/endzoneFunctions/controllers/tactic.js
+@@ -15,7 +15,7 @@ const { getWxaCode } = require('../utils/wechat-api');
+ const axios = require('axios');
+ const FormData = require('form-data');
+ const { v4: uuidv4 } = require('uuid');
+-const Ajv = require('ajv');
++// AJV removed: all versions use new Function() which Cloudflare Workers disallows.
+ 
+ const TacticModel = require('../models/TacticModel');
+ const UserModel = require('../models/UserModel');
+@@ -632,8 +632,19 @@ const AI_OUTPUT_SCHEMA = {
+   }
+ };
+ 
+-const ajv = new Ajv();
+-const validateAiOutput = ajv.compile(AI_OUTPUT_SCHEMA);
++// Hand-written validator replacing AJV (avoids new Function() code generation)
++const validateAiOutput = (data) => {
++  validateAiOutput.errors = null;
++  if (!data || typeof data !== 'object') return false;
++  if (typeof data.los_y_normalized !== 'number' || data.los_y_normalized < 0 || data.los_y_normalized > 1) return false;
++  if (!['up', 'down', 'left', 'right'].includes(data.attack_direction)) return false;
++  if (!Array.isArray(data.players) || data.players.length < 1) return false;
++  for (const p of data.players) {
++    if (!p || typeof p !== 'object') return false;
++    if (typeof p.id !== 'string' || typeof p.x !== 'number' || typeof p.y !== 'number') return false;
++  }
++  return true;
++};
+ 
+ // ─── 手绘图导入：坐标转换 ──────────────────────────────────────────────────────
+ 

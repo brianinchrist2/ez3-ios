@@ -1,0 +1,20 @@
+diff --git a/cloudfunctions/endzoneFunctions/index.js b/cloudfunctions/endzoneFunctions/index.js
+index 90ac767..4490b9d 100644
+--- a/cloudfunctions/endzoneFunctions/index.js
++++ b/cloudfunctions/endzoneFunctions/index.js
+@@ -11,6 +11,7 @@ const { cloud } = require('./utils/db');
+ const { getOpenId } = require('./utils/helpers');
+ 
+ const userCtrl = require('./controllers/user');
++const userAppleCtrl = require('./controllers/user-apple');
+ const tacticCtrl = require('./controllers/tactic');
+ const folderCtrl = require('./controllers/folder');
+ const messageCtrl = require('./controllers/message');
+@@ -53,6 +54,7 @@ const routeMap = {
+   // User routes
+   'user.getOpenId': [{ getOpenId }, 'getOpenId'],
+   'user.loginUser': [userCtrl, 'loginUser'],
++  'user.loginWithApple': [userAppleCtrl, 'loginWithApple'],
+   'user.autoRegister': [userCtrl, 'autoRegister'],
+   'user.updateUserProfile': [userCtrl, 'updateUserProfile'],
+   'user.searchUser': [userCtrl, 'searchUser'],

@@ -1,0 +1,29 @@
+diff --git a/cloudfunctions/endzoneFunctions/utils/wechat-api.js b/cloudfunctions/endzoneFunctions/utils/wechat-api.js
+index 6138261..f6c3e9e 100644
+--- a/cloudfunctions/endzoneFunctions/utils/wechat-api.js
++++ b/cloudfunctions/endzoneFunctions/utils/wechat-api.js
+@@ -4,15 +4,21 @@
+  * Uses cloud.openapi for TCB-native calls; axios for non-openapi endpoints.
+  */
+ const axios = require('axios');
+-const https = require('https');
+ const crypto = require('crypto');
+ const { cloud } = require('./db');
+ 
+ // In-memory token cache keyed by appId
+ const _tokenCache = {};
+ 
+-// Tencent CloudRun containers may use internal proxies with self-signed certs
+-const httpsAgent = new https.Agent({ rejectUnauthorized: false });
++// `https` module is unavailable in Cloudflare Workers. The env flag is set by worker.js
++// (process.env.NO_HTTPS_AGENT === '1') so we skip the agent there. On Tencent CloudRun
++// (Express path) the agent stays enabled to handle internal proxies with self-signed certs.
++let httpsAgent = undefined;
++if (process.env.NO_HTTPS_AGENT !== '1') {
++  // Lazy-load https only outside Workers — top-level require would crash Workers bundling.
++  const https = require('https');
++  httpsAgent = new https.Agent({ rejectUnauthorized: false });
++}
+ 
+ /**
+  * Fetch or return cached access_token.

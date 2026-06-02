@@ -1,0 +1,20 @@
+diff --git a/cloudfunctions/endzoneFunctions/utils/db.js b/cloudfunctions/endzoneFunctions/utils/db.js
+index 83ca4b4..37db26c 100644
+--- a/cloudfunctions/endzoneFunctions/utils/db.js
++++ b/cloudfunctions/endzoneFunctions/utils/db.js
+@@ -15,7 +15,14 @@ if (!uri) {
+   // In CloudRun environment, we should not exit immediately to allow logs to be captured
+ }
+ 
+-const client = new MongoClient(uri || 'mongodb://localhost:27017/dummy');
++const client = new MongoClient(uri || 'mongodb://localhost:27017/dummy', {
++  // Cloudflare Workers: each isolate creates fresh connections, keep pool small.
++  // CloudRun (Express): default pool sizing is fine; these caps prevent connection bloat.
++  minPoolSize: 0,
++  maxPoolSize: 3,
++  connectTimeoutMS: 5000,
++  serverSelectionTimeoutMS: 5000,
++});
+ 
+ if (uri) {
+   client.connect()

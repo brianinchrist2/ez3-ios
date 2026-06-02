@@ -1,0 +1,47 @@
+diff --git a/cloudfunctions/endzoneFunctions/package.json b/cloudfunctions/endzoneFunctions/package.json
+index d1ede68..8ce8a83 100644
+--- a/cloudfunctions/endzoneFunctions/package.json
++++ b/cloudfunctions/endzoneFunctions/package.json
+@@ -2,8 +2,8 @@
+   "_metadata": {
+     "fileName": "package.json",
+     "filePath": "cloudfunctions/endzoneFunctions/package.json",
+-    "version": "1.0.4",
+-    "versionNotes": "移除 wx-server-sdk TCB 依赖，完全切换至 MongoDB Atlas + WeChat HTTP API。"
++    "version": "1.0.5",
++    "versionNotes": "新增 Cloudflare Workers 入口（worker.js + Hono + jose）。保留 server.js (Express) 供腾讯 CloudRun 微信小程序继续使用。"
+   },
+   "name": "endzoneFunctions",
+   "version": "1.0.0",
+@@ -12,8 +12,11 @@
+   "scripts": {
+     "start": "node server.js",
+     "test": "echo \"Error: no test specified\" && exit 1",
+-    "test:upms": "node tests/db_findOneAndUpdate_test.js && node tests/helpers_upms_test.js && node tests/permission_service_test.js && node tests/tactic_permission_flow_test.js && node tests/ai2_permission_flow_test.js && node tests/team_permission_flow_test.js && node tests/maintenance_account_level_test.js && node tests/quota_unified_source_test.js"
+-
++    "test:upms": "node tests/db_findOneAndUpdate_test.js && node tests/helpers_upms_test.js && node tests/permission_service_test.js && node tests/tactic_permission_flow_test.js && node tests/ai2_permission_flow_test.js && node tests/team_permission_flow_test.js && node tests/maintenance_account_level_test.js && node tests/quota_unified_source_test.js",
++    "worker:dev": "wrangler dev",
++    "worker:deploy": "wrangler deploy",
++    "worker:tail": "wrangler tail",
++    "worker:secrets:list": "wrangler secret list"
+   },
+   "author": "EndZoneTactic Team",
+   "license": "ISC",
+@@ -25,11 +28,16 @@
+     "cors": "^2.8.6",
+     "dotenv": "^17.3.1",
+     "express": "^5.2.1",
++    "hono": "^4.6.0",
++    "jose": "^5.9.0",
+     "jsonwebtoken": "^9.0.2",
+     "mongodb": "~7.1.0",
+     "multer": "^1.4.5-lts.1",
+     "form-data": "^4.0.0",
+-    "ajv": "^8.17.1",
++    "ajv": "^6.12.6",
+     "uuid": "^11.1.0"
++  },
++  "devDependencies": {
++    "wrangler": "^4.94.0"
+   }
+ }

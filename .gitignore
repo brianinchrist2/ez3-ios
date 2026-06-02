@@ -1,0 +1,54 @@
+# 依赖
+node_modules/
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# 编译输出
+dist/
+build/
+*.app/
+*.ipa
+
+# 开发工具
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+
+# 日志
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 环境变量（本地覆盖）
+.env.local
+.env.*.local
+
+# 构建临时文件
+.tmp
+.cache
+.eslintcache
+
+# 操作系统特定
+Thumbs.db
+.DS_Store
+*.swp
+*.swo
+
+# IDE 生成文件
+.vscode/
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# 测试覆盖率
+coverage/
+.nyc_output/
+
+# 其他
+.prettierignore
+.prettierrc

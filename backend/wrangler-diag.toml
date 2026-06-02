@@ -1,0 +1,9 @@
+name = "endzone-api-diag"
+main = "worker-diag.js"
+account_id = "6e9339b83107a6bc144c96454092da3d"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+MONGODB_DB_NAME = "endzone"
+NODE_ENV = "development"

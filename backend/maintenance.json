@@ -1,0 +1,10 @@
+{
+  "_metadata": {
+    "fileName": "maintenance.json",
+    "filePath": "cloudfunctions/endzoneFunctions/maintenance.json",
+    "version": "v 1.0.0",
+    "versionNotes": "云函数维护任务测试参数配置。"
+  },
+  "type": "maintenance",
+  "action": "INIT_ACCOUNT_LEVEL"
+}

@@ -1,0 +1,34 @@
+{
+  "_metadata": {
+    "fileName": "config.json",
+    "filePath": "cloudfunctions/endzoneFunctions/config.json",
+    "version": "1.3.0",
+    "versionNotes": "新增 phonenumber.getPhoneNumber openapi 权限，支持微信手机号授权。"
+  },
+  "permissions": {
+    "openapi": [
+      "wxacode.get",
+      "urlLink.generate",
+      "phonenumber.getPhoneNumber"
+    ]
+  },
+  "triggers": [
+    {
+      "name": "dailyStatsTrigger",
+      "type": "timer",
+      "config": "0 59 23 * * * *"
+    },
+    {
+      "name": "dailyMaintenanceTrigger",
+      "type": "timer",
+      "config": "0 0 2 * * * *"
+    }
+  ],
+  "_note": "环境变量通过微信云托管控制台注入，或本地使用 .env 文件。此处不保存任何环境敏感值。",
+  "envVariables": {
+    "TCB_ENV_ID": "prod-0g6h8o21ea25ab0f",
+    "TCB_CDN_URL": "https://endzone-service-242124-4-1419039753.sh.run.tcloudbase.com",
+    "CDN_BASE_URL": "https://endzone-service-242124-4-1419039753.sh.run.tcloudbase.com/files/",
+    "CLOUD_HOSTING_URL": "https://endzone-service-242124-4-1419039753.sh.run.tcloudbase.com"
+  }
+}

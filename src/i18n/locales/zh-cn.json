@@ -1,0 +1,54 @@
+{
+  "common": {
+    "ok": "确定",
+    "cancel": "取消",
+    "close": "关闭",
+    "back": "返回",
+    "save": "保存",
+    "delete": "删除",
+    "edit": "编辑",
+    "add": "添加",
+    "search": "搜索",
+    "loading": "加载中...",
+    "error": "出错了",
+    "success": "成功",
+    "failed": "失败"
+  },
+  "auth": {
+    "login": "登录",
+    "logout": "登出",
+    "loginTitle": "登录 EndZone",
+    "loginTip": "使用微信登录"
+  },
+  "home": {
+    "title": "首页",
+    "welcome": "欢迎使用 EndZone"
+  },
+  "board": {
+    "title": "战术板",
+    "toolbar": {
+      "draw": "绘画",
+      "undo": "撤销",
+      "redo": "重做",
+      "clear": "清空"
+    },
+    "empty": "暂无战术方案"
+  },
+  "team": {
+    "title": "团队",
+    "members": "团队成员",
+    "addMember": "添加成员",
+    "empty": "暂无团队"
+  },
+  "league": {
+    "title": "联赛",
+    "empty": "暂无联赛"
+  },
+  "settings": {
+    "title": "设置",
+    "profile": "个人信息",
+    "language": "语言",
+    "theme": "主题",
+    "about": "关于"
+  }
+}
